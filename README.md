@@ -14,6 +14,8 @@ beside the character window and the inspect window, showing gear and talents at 
   name in class colour.
 - **Movable**: drag a panel to reposition it. The character and inspect panels each remember
   their own position. `/gearlist` resets both.
+- **Closable**: the small `x` in a panel's top right corner hides it. It comes back the
+  next time you open the character or inspect window.
 - **Lightweight**: talents are read only when they change and are cached per player.
 
 ## Install

@@ -404,8 +404,22 @@ local function CreatePanel(key, parent, getUnit, readTalents)
         tabs[page] = tab
         return tab
     end
+    -- Closing lasts only until the parent window is next opened.
+    local close = CreateFrame("Button", nil, panel)
+    close:SetSize(16, 18)
+    close:SetPoint("TOPRIGHT", -PAD + 4, -6)
+    close.text = Text(close, "GameFontHighlightSmall", "CENTER")
+    close.text:SetPoint("CENTER")
+    close.text:SetText("x")
+    close.text:SetTextColor(0.5, 0.5, 0.5)
+    local closeHighlight = close:CreateTexture(nil, "HIGHLIGHT")
+    closeHighlight:SetAllPoints()
+    closeHighlight:SetColorTexture(1, 1, 1, 0.25)
+    close:SetScript("OnClick", function() panel:Hide() end)
+    parent:HookScript("OnShow", function() panel:Show() end)
+
     local talentTab = Tab(talentPage, TALENTS or "Talents")
-    talentTab:SetPoint("TOPRIGHT", -PAD + 4, -6)
+    talentTab:SetPoint("RIGHT", close, "LEFT", -2, 0)
     Tab(gearPage, BAG_FILTER_EQUIPMENT or "Gear"):SetPoint("RIGHT", talentTab, "LEFT", -2, 0)
 
     panel:SetSize(MIN_WIDTH, GEAR_HEIGHT)

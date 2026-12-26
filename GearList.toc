@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: GearList
+## Notes: Lists gear and talents beside the character and inspect panels.
+## Version: 1.3
+## SavedVariables: GearListDB
+
+GearList.lua

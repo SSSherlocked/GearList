@@ -239,6 +239,10 @@ local function CreatePanel(key, parent, getUnit, readTalents)
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                 GameTooltip:SetInventoryItem(unit, self.id)
                 GameTooltip:Show()
+                -- Comparing your own equipped item with itself is just noise.
+                if unit == "player" and GameTooltip_HideShoppingTooltips then
+                    GameTooltip_HideShoppingTooltips(GameTooltip)
+                end
             end
         end)
         row:SetScript("OnLeave", function() GameTooltip:Hide() end)
